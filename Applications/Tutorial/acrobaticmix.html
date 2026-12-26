@@ -191,7 +191,8 @@ VEL_ARRAY=<a href="cpl.html#ARRAY">ARRAY</a>(0..nx,1..ny-1,-nz..nz) <a href="cpl
 <span class=comment>! one more random-access file, accessed just like memory would be</span>
 VEL_ARRAY mediabuf=media(4)
 <a href="cpl.html#LOOP">LOOP</a> <a href="cpl.html#FOR">FOR</a> <a href="cpl.html#ALL">ALL</a> i,j,k <a href="cpl.html#WITH">WITH</a> mediabuf(i,j,k) <span class=comment>! WITH works with any type,</span>
-                                        <span class=comment>! not just STRUCTUREs</span>
+  <span class=comment>! not just STRUCTUREs. Anything that can be written as b(a)</span>
+  <span class=comment>! can also be written as a.b or WITH a [...] b</span>
   u=<a href="cpl.html#Assignment">~</a>+V.u(i,j,k)
 <a href="cpl.html#LOOP">REPEAT</a>
 media(4)=mediabuf

@@ -40,7 +40,9 @@ J<a href="cpl.html#Deferred-assignment">==</a>mu<span class=low>*</span>mod
   <a href="cpl.html#LOOP">LOOP</a> <a href="cpl.html#FOR">FOR</a> parity=0 <a href="cpl.html#TO">TO</a> 1 <a href="cpl.html#AND">AND</a> ix=1 <a href="cpl.html#TO">TO</a> nx-1 <a href="cpl.html#AND">AND</a> iy=2-(ix+parity) <a href="cpl.html#INTEGER-operator">MOD</a> 2 <a href="cpl.html#TO">TO</a> nx-1 <a href="cpl.html#BY">BY</a> 2 <a href="cpl.html#EXCEPT">EXCEPT</a> f(ix,iy)=0
   <span class=comment>!(this is the red-black iteration. Notice use of EXCEPT to exclude the region where f=0!)</span>
     lu=<a href="cpl.html#REAL-operator">^</a>u(ix+(-1..1),iy+(-1..1))   <span class=comment>!( define lu as a subarray of u centered
-      in ix,iy. ^ specifies that this is not a copy but a pointer !)</span>
+    in ix,iy. Notice the use of =^ to create a pointer, as opposed to = to
+    create a copy OF the subarray, or == to define a compile-time equivalence
+    or macro !)</span>
     rsd=<a href="cpl.html#Looping-operator">SUM</a> <a href="symbolic.html#Top">D</a>(J,lu(0,0))-px <a href="cpl.html#FOR">FOR</a> i=-1 <a href="cpl.html#TO">TO</a> 0 <a href="cpl.html#AND">AND</a> j=-1 <a href="cpl.html#TO">TO</a> 0 <span class=comment>!( current residual
       calculated as the symbolic derivative of J, and then averaged in 0,0.
       i,j are passed implicitly to J which acts as a macro or INLINE FUNCTION!)</span>

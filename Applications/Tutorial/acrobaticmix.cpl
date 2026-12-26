@@ -179,7 +179,8 @@ FILE OF VEL_ARRAY media=CREATE("media")
 ! one more random-access file, accessed just like memory would be
 VEL_ARRAY mediabuf=media(4)
 LOOP FOR ALL i,j,k WITH mediabuf(i,j,k) ! WITH works with any type,
-                                        ! not just STRUCTUREs
+  ! not just STRUCTUREs. Anything that can be written as b(a)
+  ! can also be written as a.b or WITH a [...] b
   u=~+V.u(i,j,k)
 REPEAT
 media(4)=mediabuf
